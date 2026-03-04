@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
     <div className="min-h-[70vh] flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <h1 className="text-papaya-green font-black text-3xl">GREEN PAPAYA</h1>
+          <h1 className="text-papaya-green font-black text-3xl">PROMPT SOCIETY</h1>
           <p className="text-white/30 text-xs mt-1 uppercase tracking-widest">Admin</p>
         </div>
 

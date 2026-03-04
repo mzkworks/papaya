@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { Check, X } from 'lucide-react'
+import { Check, X, ExternalLink } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import type { Video } from '@/types'
 
@@ -92,9 +92,22 @@ export default function SubmissionQueue() {
                 {video.submitter_email ? ` · ${video.submitter_email}` : ''}
               </p>
             )}
-            <p className="text-white/20 text-xs mt-0.5">
-              {new Date(video.created_at).toLocaleDateString()}
-            </p>
+            <div className="flex items-center gap-3 mt-0.5">
+              <p className="text-white/20 text-xs">
+                {new Date(video.created_at).toLocaleDateString()}
+              </p>
+              {video.url && (
+                <a
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-white/40 hover:text-white/80 text-xs transition-colors"
+                >
+                  <ExternalLink size={11} />
+                  Open link
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Actions */}

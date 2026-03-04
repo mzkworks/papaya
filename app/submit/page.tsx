@@ -38,7 +38,7 @@ export default function SubmitPage() {
           <div className="w-3 h-3 rounded-full bg-papaya-green mb-6" />
           <h1 className="text-white/90 font-semibold text-2xl tracking-tight mb-3">Video Submitted</h1>
           <p className="text-white/40 text-sm mb-10 leading-relaxed max-w-[45ch]">
-            We&apos;ll review your video and it&apos;ll appear on Green Papaya if approved.
+            We&apos;ll review your video and it&apos;ll appear on Prompt Society if approved.
           </p>
           <Link
             href="/"

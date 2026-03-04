@@ -148,7 +148,7 @@ export default function Sidebar({
           Reach AI filmmakers and creators.
         </p>
         <Link href="/about#partner" className="text-white/30 text-xs hover:text-white/50 transition-colors duration-300 mt-2 inline-block">
-          Partner with Green Papaya
+          Partner with Prompt Society
         </Link>
       </div>
     </aside>

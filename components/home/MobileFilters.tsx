@@ -19,7 +19,7 @@ export default function MobileFilters({
         onClick={() => onCategoryChange(null)}
         className={`shrink-0 text-xs font-medium px-4 py-1.5 rounded-lg border transition-all duration-300 ${
           !activeCategoryId
-            ? 'bg-papaya-green border-papaya-green text-white'
+            ? 'bg-papaya-green border-papaya-green text-black'
             : 'bg-dark-surface/60 border-white/[0.06] text-white/40 hover:text-white/70 active:scale-[0.98]'
         }`}
       >
@@ -31,7 +31,7 @@ export default function MobileFilters({
           onClick={() => onCategoryChange(cat.id)}
           className={`shrink-0 text-xs font-medium px-4 py-1.5 rounded-lg border transition-all duration-300 ${
             activeCategoryId === cat.id
-              ? 'bg-papaya-green border-papaya-green text-white'
+              ? 'bg-papaya-green border-papaya-green text-black'
               : 'bg-dark-surface/60 border-white/[0.06] text-white/40 hover:text-white/70 active:scale-[0.98]'
           }`}
         >

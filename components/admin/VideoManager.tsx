@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { Trash2, Pencil, Check, X } from 'lucide-react'
+import { Trash2, Pencil, Check, X, RefreshCw } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import type { Video, Category, Tool, VideoStatus } from '@/types'
 import { createBrowserClient } from '@/lib/supabase-browser'
@@ -108,6 +108,27 @@ export default function VideoManager() {
       })
       setVideos((prev) => prev.filter((v) => v.id !== videoId))
       setDeleteConfirmId(null)
+    } catch (e) {
+      console.error(e)
+    } finally {
+      setActionLoading(null)
+    }
+  }
+
+  const refreshThumbnail = async (videoId: string) => {
+    setActionLoading(videoId + '-thumb')
+    try {
+      const res = await fetch('/api/admin/refresh-thumbnail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ video_id: videoId }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setVideos((prev) =>
+          prev.map((v) => (v.id === videoId ? { ...v, thumbnail_url: data.thumbnail_url } : v))
+        )
+      }
     } catch (e) {
       console.error(e)
     } finally {
@@ -291,6 +312,15 @@ export default function VideoManager() {
                     >
                       <Pencil size={13} />
                       Edit
+                    </button>
+
+                    <button
+                      onClick={() => refreshThumbnail(video.id)}
+                      disabled={actionLoading === video.id + '-thumb'}
+                      title="Refresh thumbnail from platform"
+                      className="flex items-center gap-1.5 text-white/40 hover:text-white border border-white/10 hover:border-white/20 text-xs font-semibold px-3 py-2 rounded-lg transition-colors disabled:opacity-40"
+                    >
+                      <RefreshCw size={13} className={actionLoading === video.id + '-thumb' ? 'animate-spin' : ''} />
                     </button>
 
                     {deleteConfirmId === video.id ? (

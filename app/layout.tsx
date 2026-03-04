@@ -6,10 +6,10 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
-  title: 'Green Papaya — The Best AI Films on the Internet',
+  title: 'Prompt Society — The Best AI Films on the Internet',
   description: 'Discover and watch the best AI-generated videos. Curated, not algorithmic.',
   openGraph: {
-    title: 'Green Papaya — The Best AI Films on the Internet',
+    title: 'Prompt Society — The Best AI Films on the Internet',
     description: 'Discover and watch the best AI-generated videos. Curated, not algorithmic.',
     type: 'website',
   },

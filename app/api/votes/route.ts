@@ -12,11 +12,12 @@ export async function POST(request: Request) {
   }
 
   // Validate Turnstile
-  if (turnstile_token && turnstile_token !== 'dev-bypass') {
-    const valid = await verifyTurnstile(turnstile_token)
-    if (!valid) {
-      return NextResponse.json({ error: 'Bot verification failed' }, { status: 403 })
-    }
+  if (!turnstile_token) {
+    return NextResponse.json({ error: 'Bot verification required' }, { status: 400 })
+  }
+  const valid = await verifyTurnstile(turnstile_token)
+  if (!valid) {
+    return NextResponse.json({ error: 'Bot verification failed' }, { status: 403 })
   }
 
   const supabase = createAdminClient()

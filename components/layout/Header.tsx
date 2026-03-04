@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function Header() {
   return (
@@ -8,9 +9,14 @@ export default function Header() {
           href="/"
           className="group hover:opacity-80 transition-opacity duration-300"
         >
-          <span className="text-papaya-green font-black text-lg">
-            GREEN PAPAYA
-          </span>
+          <Image
+            src="/logos/ps-logo-horizontal.png"
+            alt="Prompt Society"
+            width={180}
+            height={36}
+            className="h-7 w-auto"
+            priority
+          />
         </Link>
 
         <nav className="flex items-center gap-8">

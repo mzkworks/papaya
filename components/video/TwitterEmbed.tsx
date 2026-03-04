@@ -79,7 +79,7 @@ export default function TwitterEmbed({ url, title }: TwitterEmbedProps) {
   }
 
   return (
-    <div className="w-full flex justify-center py-4">
+    <div className="w-full flex justify-center py-4 rounded-xl" style={{ backgroundColor: '#17202A' }}>
       <div ref={containerRef} className="w-full max-w-xl" aria-label={title} />
     </div>
   )

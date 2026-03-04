@@ -42,7 +42,10 @@ export default function HomeContent({ ripePicks, videos, topVoted, categories, t
       <div className="flex-1 min-w-0">
         <RipePickSection videos={ripePicks} />
 
-        <div className="mt-5">
+        <div className="mt-8 lg:mt-5">
+          {/* Mobile divider */}
+          <div className="border-t border-white/[0.06] mb-6 lg:hidden" />
+
           {/* Section header */}
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-white/90 font-semibold text-base tracking-tight">

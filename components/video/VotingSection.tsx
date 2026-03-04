@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ExternalLink } from 'lucide-react'
+import Turnstile, { BoundTurnstileObject } from 'react-turnstile'
 import VoteButton from '@/components/ui/VoteButton'
 import type { Platform } from '@/types'
 
@@ -27,6 +28,8 @@ export default function VotingSection({
   const [voteCount, setVoteCount] = useState(initialVoteCount)
   const [hasVoted, setHasVoted] = useState(false)
   const [isVoting, setIsVoting] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const boundTurnstileRef = useRef<BoundTurnstileObject | null>(null)
 
   useEffect(() => {
     const voted = localStorage.getItem(`voted_${videoId}`)
@@ -43,7 +46,7 @@ export default function VotingSection({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           video_id: videoId,
-          turnstile_token: 'dev-bypass',
+          turnstile_token: turnstileToken,
         }),
       })
 
@@ -53,6 +56,8 @@ export default function VotingSection({
         setVoteCount(data.vote_count ?? voteCount + 1)
         setHasVoted(true)
         localStorage.setItem(`voted_${videoId}`, 'true')
+        boundTurnstileRef.current?.reset()
+        setTurnstileToken('')
       } else if (data.error === 'Already voted') {
         setHasVoted(true)
         localStorage.setItem(`voted_${videoId}`, 'true')
@@ -66,24 +71,40 @@ export default function VotingSection({
   }
 
   return (
-    <div className="flex items-center gap-5 flex-wrap">
-      <VoteButton
-        count={voteCount}
-        voted={hasVoted}
-        size="lg"
-        onClick={handleVote}
-        disabled={hasVoted || isVoting}
-      />
+    <div className="space-y-3">
+      <div className="flex items-center gap-5 flex-wrap">
+        <VoteButton
+          count={voteCount}
+          voted={hasVoted}
+          size="lg"
+          onClick={handleVote}
+          disabled={hasVoted || isVoting || !turnstileToken}
+        />
 
-      <a
-        href={sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 text-white/30 hover:text-white/70 text-sm tracking-tight transition-colors duration-300"
-      >
-        Watch on {platformLabel[platform]}
-        <ExternalLink size={13} strokeWidth={1.5} />
-      </a>
+        <a
+          href={sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-white/30 hover:text-white/70 text-sm tracking-tight transition-colors duration-300"
+        >
+          Watch on {platformLabel[platform]}
+          <ExternalLink size={13} strokeWidth={1.5} />
+        </a>
+      </div>
+
+      {!hasVoted && (
+        <Turnstile
+          sitekey={process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY!}
+          theme="dark"
+          appearance="interaction-only"
+          onSuccess={(token, _preClearance, bound) => {
+            setTurnstileToken(token)
+            boundTurnstileRef.current = bound
+          }}
+          onExpire={() => setTurnstileToken('')}
+          onError={() => setTurnstileToken('')}
+        />
+      )}
     </div>
   )
 }

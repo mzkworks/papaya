@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react'
 import Image from 'next/image'
+import Turnstile from 'react-turnstile'
 import { detectPlatform } from '@/lib/oembed'
 import type { Category, Tool, Platform } from '@/types'
 
@@ -45,6 +46,7 @@ export default function SubmitForm({ platform, categories, tools, onSuccess }: S
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [fetchError, setFetchError] = useState('')
   const [submitError, setSubmitError] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
 
   const set = (key: keyof FormState, value: string) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -107,7 +109,7 @@ export default function SubmitForm({ platform, categories, tools, onSuccess }: S
           tool_id: form.tool_id,
           submitter_name: form.submitter_name,
           submitter_email: form.submitter_email,
-          turnstile_token: 'dev-bypass',
+          turnstile_token: turnstileToken,
         }),
       })
 
@@ -262,9 +264,19 @@ export default function SubmitForm({ platform, categories, tools, onSuccess }: S
         <p className="text-red-400/80 text-sm tracking-tight">{submitError}</p>
       )}
 
+      <Turnstile
+        sitekey={process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY!}
+        theme="dark"
+        appearance="always"
+        onSuccess={(token) => setTurnstileToken(token)}
+        onExpire={() => setTurnstileToken('')}
+        onError={() => setTurnstileToken('')}
+        className="rounded-lg overflow-hidden"
+      />
+
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || !turnstileToken}
         className="w-full bg-papaya-green hover:bg-papaya-green-hover disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-3 rounded-lg transition-all duration-300 hover:shadow-glow active:scale-[0.98]"
       >
         {isSubmitting ? 'Submitting...' : 'Submit Video'}

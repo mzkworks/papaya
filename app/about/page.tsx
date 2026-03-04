@@ -1,8 +1,9 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About — Green Papaya',
+  title: 'About — Prompt Society',
   description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
 }
 
@@ -13,7 +14,13 @@ export default function AboutPage() {
       <div className="max-w-2xl">
         {/* Logo */}
         <div className="mb-16">
-          <h1 className="text-papaya-green font-extrabold text-4xl md:text-6xl tracking-tighter leading-none">GREEN PAPAYA</h1>
+          <Image
+            src="/logos/ps-logo-horizontal.png"
+            alt="Prompt Society"
+            width={320}
+            height={64}
+            className="h-16 w-auto"
+          />
           <p className="text-white/25 text-sm mt-3 uppercase tracking-[0.2em] font-medium">The Best AI Films on the Internet</p>
         </div>
 
@@ -28,15 +35,15 @@ export default function AboutPage() {
           </p>
 
           <p className="text-white/80 font-medium text-lg tracking-tight">
-            Green Papaya is that home.
+            Prompt Society is that home.
           </p>
 
           <p>
-            Every video on Green Papaya has been reviewed by a human and approved for quality. We don&apos;t host files — we link to the originals on YouTube, TikTok, and X. We surface the best work, voted on by the community, curated by us. Quality is guaranteed.
+            Every video on Prompt Society has been reviewed by a human and approved for quality. We don&apos;t host files — we link to the originals on YouTube, TikTok, and X. We surface the best work, voted on by the community, curated by us. Quality is guaranteed.
           </p>
 
           <p>
-            If you made something you&apos;re proud of, submit it. If we approve it, it lives here with the best of the best. Being on Green Papaya means something.
+            If you made something you&apos;re proud of, submit it. If we approve it, it lives here with the best of the best. Being on Prompt Society means something.
           </p>
         </div>
 
@@ -45,7 +52,7 @@ export default function AboutPage() {
 
         {/* Partner section */}
         <div id="partner" className="mb-14">
-          <h2 className="text-white/90 font-semibold text-lg tracking-tight mb-4">Partner with Green Papaya</h2>
+          <h2 className="text-white/90 font-semibold text-lg tracking-tight mb-4">Partner with Prompt Society</h2>
           <p className="text-white/40 text-sm leading-relaxed mb-5 max-w-[55ch]">
             Reach the most passionate audience in AI filmmaking — the creators who are actually making things with your tools. Sponsorship and partnership opportunities are available.
           </p>

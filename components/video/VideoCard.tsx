@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Heart } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
+import ThumbnailImage from '@/components/video/ThumbnailImage'
 import { formatVoteCount } from '@/lib/utils'
 import type { Video } from '@/types'
 
@@ -16,13 +16,11 @@ export default function VideoCard({ video }: VideoCardProps) {
       className="group block bg-dark-surface/50 border border-white/[0.04] rounded-lg overflow-hidden cursor-pointer hover:border-papaya-green/30 hover:shadow-card-hover transition-all duration-300"
     >
       <div className="relative aspect-video w-full bg-dark-elevated overflow-hidden">
-        <Image
+        <ThumbnailImage
           src={video.thumbnail_url}
           alt={video.title}
-          fill
+          platform={video.platform}
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          unoptimized={video.platform === 'tiktok'}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-base/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </div>

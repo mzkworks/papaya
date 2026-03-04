@@ -11,7 +11,7 @@ export default function Footer() {
           <Link href="/about#partner" className="hover:text-white/70 transition-colors duration-300">Partner</Link>
         </div>
         <p className="text-xs text-white/15 tracking-tight">
-          {new Date().getFullYear()} Green Papaya
+          {new Date().getFullYear()} Prompt Society
         </p>
       </div>
     </footer>

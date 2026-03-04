@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Heart } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
+import ThumbnailImage from '@/components/video/ThumbnailImage'
 import { formatVoteCount } from '@/lib/utils'
 import type { Video } from '@/types'
 
@@ -16,21 +16,19 @@ export default function VideoCardLarge({ video }: VideoCardLargeProps) {
       className="group block bg-dark-surface/50 border border-papaya-green/10 rounded-lg overflow-hidden cursor-pointer hover:border-papaya-green/30 hover:shadow-card-hover transition-all duration-300"
     >
       <div className="relative aspect-video w-full bg-dark-elevated overflow-hidden">
-        <Image
+        <ThumbnailImage
           src={video.thumbnail_url}
           alt={video.title}
-          fill
+          platform={video.platform}
           sizes="(max-width: 1024px) 100vw, 60vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-          unoptimized={video.platform === 'tiktok'}
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-base/50 via-transparent to-transparent" />
 
-        {/* Ripe Pick label */}
-        <div className="absolute top-4 left-4 flex items-center gap-2 bg-dark-base/70 backdrop-blur-md border border-white/[0.06] text-papaya-green text-[10px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full">
+        {/* Featured label */}
+        <div className="absolute top-4 left-4 flex items-center gap-2 bg-dark-base/70 backdrop-blur-md border border-white/[0.06] text-papaya-green text-[10px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-md">
           <div className="w-1.5 h-1.5 rounded-full bg-papaya-green" />
-          Ripe Pick
+          Featured
         </div>
       </div>
 
