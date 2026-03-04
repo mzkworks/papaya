@@ -40,6 +40,8 @@ export default function RootLayout({
         <Header />
         <main className="flex flex-col flex-1">{children}</main>
         <Footer />
+        {/* 100% privacy-first analytics */}
+        <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
       </body>
     </html>
   )
