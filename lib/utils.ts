@@ -5,7 +5,8 @@ import { createHash } from 'crypto'
  * Protects user privacy — we never store raw IPs.
  */
 export function hashIP(ip: string): string {
-  const salt = process.env.IP_SALT || 'papaya-default-salt'
+  const salt = process.env.IP_SALT
+  if (!salt) throw new Error('IP_SALT environment variable is not set')
   return createHash('sha256').update(ip + salt).digest('hex')
 }
 
