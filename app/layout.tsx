@@ -7,11 +7,25 @@ import Footer from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
   title: 'Prompt Society — The Best AI Films on the Internet',
-  description: 'Discover and watch the best AI-generated videos. Curated, not algorithmic.',
+  description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
   openGraph: {
     title: 'Prompt Society — The Best AI Films on the Internet',
-    description: 'Discover and watch the best AI-generated videos. Curated, not algorithmic.',
+    description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
     type: 'website',
+    images: [
+      {
+        url: '/images/share-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Prompt Society',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Prompt Society — The Best AI Films on the Internet',
+    description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
+    images: ['/images/share-image.jpg'],
   },
 }
 
