@@ -7,14 +7,14 @@ export default function Header() {
       <div className="max-w-[1800px] mx-auto px-6 h-16 flex items-center justify-between">
         <Link
           href="/"
-          className="group hover:opacity-80 transition-opacity duration-300"
+          className="group shrink-0 hover:opacity-80 transition-opacity duration-300"
         >
           <Image
             src="/logos/ps-logo-horizontal.png"
             alt="Prompt Society"
             width={180}
             height={36}
-            className="h-7 w-auto"
+            className="h-5 w-auto sm:h-7"
             priority
           />
         </Link>
@@ -22,7 +22,7 @@ export default function Header() {
         <nav className="flex items-center gap-8">
           <Link
             href="/about"
-            className="text-white/40 hover:text-white/90 text-sm font-medium tracking-tight transition-colors duration-300"
+            className="hidden sm:block text-white/40 hover:text-white/90 text-sm font-medium tracking-tight transition-colors duration-300"
           >
             About
           </Link>

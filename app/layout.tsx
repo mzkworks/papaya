@@ -6,6 +6,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.promptsociety.tv'),
   title: 'Prompt Society — The Best AI Films on the Internet',
   description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
   openGraph: {

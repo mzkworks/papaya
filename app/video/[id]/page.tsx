@@ -1,6 +1,7 @@
 export const revalidate = 300
 
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
 import { createServerClient } from '@/lib/supabase'
 import VideoPlayer from '@/components/video/VideoPlayer'
 import VotingSection from '@/components/video/VotingSection'
@@ -9,6 +10,37 @@ import SuggestedVideos from '@/components/video/SuggestedVideos'
 
 interface VideoPageProps {
   params: { id: string }
+}
+
+export async function generateMetadata({ params }: VideoPageProps): Promise<Metadata> {
+  const supabase = createServerClient()
+  const { data: video } = await supabase
+    .from('videos')
+    .select('title, description, thumbnail_url')
+    .eq('id', params.id)
+    .eq('status', 'approved')
+    .single()
+
+  if (!video) return {}
+
+  const description = video.description ?? 'Watch this AI-generated film on Prompt Society.'
+
+  return {
+    title: `${video.title} — Prompt Society`,
+    description,
+    openGraph: {
+      title: video.title,
+      description,
+      type: 'video.other',
+      images: video.thumbnail_url ? [{ url: video.thumbnail_url, width: 1280, height: 720 }] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: video.title,
+      description,
+      images: video.thumbnail_url ? [video.thumbnail_url] : [],
+    },
+  }
 }
 
 export default async function VideoPage({ params }: VideoPageProps) {
