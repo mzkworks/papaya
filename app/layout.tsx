@@ -12,10 +12,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Prompt Society — The Best AI Films on the Internet',
     description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
+    url: 'https://www.promptsociety.tv',
+    siteName: 'Prompt Society',
     type: 'website',
     images: [
       {
-        url: '/images/share-image.jpg',
+        url: 'https://www.promptsociety.tv/images/share-image.jpg',
         width: 1200,
         height: 630,
         alt: 'Prompt Society',
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Prompt Society — The Best AI Films on the Internet',
     description: 'The best AI-generated films on the internet. Curated, not algorithmic.',
-    images: ['/images/share-image.jpg'],
+    images: ['https://www.promptsociety.tv/images/share-image.jpg'],
   },
 }
 

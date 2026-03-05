@@ -24,6 +24,9 @@ export async function generateMetadata({ params }: VideoPageProps): Promise<Meta
   if (!video) return {}
 
   const description = video.description ?? 'Watch this AI-generated film on Prompt Society.'
+  const imageUrl = video.thumbnail_url
+    ? `https://www.promptsociety.tv/api/og-image?url=${encodeURIComponent(video.thumbnail_url)}`
+    : undefined
 
   return {
     title: `${video.title} — Prompt Society`,
@@ -32,13 +35,13 @@ export async function generateMetadata({ params }: VideoPageProps): Promise<Meta
       title: video.title,
       description,
       type: 'video.other',
-      images: video.thumbnail_url ? [{ url: video.thumbnail_url, width: 1280, height: 720 }] : [],
+      images: imageUrl ? [{ url: imageUrl, width: 1280, height: 720 }] : [],
     },
     twitter: {
       card: 'summary_large_image',
       title: video.title,
       description,
-      images: video.thumbnail_url ? [video.thumbnail_url] : [],
+      images: imageUrl ? [imageUrl] : [],
     },
   }
 }
